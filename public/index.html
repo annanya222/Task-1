@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 100px;
+}
+
+button{
+    padding:10px;
+    background-color:green;
+    color:white;
+    border:none;
+}
+
+    </style>
+</head>
+<body>
+    <h2>Upload Image</h2>
+
+<form id="uploadForm" enctype="multipart/form-data">
+  <label for="in"><input id="in" type="file"  name="image" accept="image/*">
+  <button type="submit">Upload</button>
+</form>
+
+
+<p id="message"></p>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("uploadForm");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const fileInput = document.getElementById("in");
+
+        if (!fileInput.files.length) {
+            alert("Please select an image first");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", fileInput.files[0]);
+
+        try {
+            const response = await fetch("http://localhost:3000/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.text();
+            document.getElementById("message").innerText = result;
+
+        } catch (err) {
+            console.error(err);
+            document.getElementById("message").innerText = "Upload failed!";
+        }
+    });
+});
+
+
+</script>
+</body>
+</html>
